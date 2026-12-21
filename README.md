@@ -28,7 +28,7 @@ The gains were tuned by hand: P first until the car followed the curve, D until 
 The simulator can't run on a build server, so every push compiles [`src/PID.cpp`](src/PID.cpp) against [`ci/sim.cpp`](ci/sim.cpp), a simple bicycle-model car on a road that runs straight, bends and runs straight again. The car starts 1 m off centre, and both controllers run exactly as in [`src/main.cpp`](src/main.cpp). The same road is driven with the repo's gains, without the I term, and with P alone, to show what each term adds.
 
 <table>
-<tr><td width="100%" align="center"><img src="results/pid_response.png" width="100%" alt="Path and cross-track error for three sets of steering gains"><br><sub>P alone (red) swings wider and wider; adding D (blue) damps it; the repo gains (green) also trim the small offset that is left</sub></td></tr>
+<tr><td width="100%" align="center"><img src="results/pid_response.png" width="100%" alt="Path and cross-track error for three sets of steering gains"><br><sub>P alone (red) swings wider and wider; adding D (blue) damps it; the repo gains (green) follow almost the same line, because the I term is very small</sub></td></tr>
 </table>
 
 The run fails if the repo gains drift more than 1 m from the centre. Latest numbers: [`results/summary.md`](results/summary.md). It is a stand-in for the simulator, not a copy of it, so the numbers show behaviour, not lap times.
