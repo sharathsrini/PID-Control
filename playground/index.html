@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tune it yourself · steer a car with P, I and D</title>
+<meta name="description" content="Three sliders steer a car down a winding road. Find a tuning that holds the line, then break it with a crooked wheel and late steering. Runs in your browser.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://sharathsrini.github.io/pid/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311161e'/%3E%3Cpath d='M4 16h24' stroke='%238b94a5' stroke-width='2' stroke-dasharray='3 3'/%3E%3Cpath d='M4 24C8 2 13 4 16 14s6 4 12 2' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sharathsrini.github.io/pid/">
+<meta property="og:title" content="Tune it yourself">
+<meta property="og:description" content="Three sliders steer a car down a winding road. Can you hold the line when the steering reacts late?">
+<meta property="og:image" content="https://sharathsrini.github.io/pid/preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A car weaving down a winding road beside three sliders called P, I and D.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <div class="numbers">
+    <p class="number"><b id="now">0.00 m</b> off the line now</p>
+    <p class="number"><b id="typical">0.00 m</b> typical, last 10 s</p>
+    <p class="number aim"><b id="aim">0.15 m</b> to beat</p>
+  </div>
+  <canvas id="road" tabindex="0" role="application" aria-label="A car seen from above, driving up a winding road. Left and right arrow keys push it sideways."></canvas>
+  <p class="says" id="says" role="status"></p>
+</main>
+<aside>
+  <header>
+    <h1>Tune it yourself</h1>
+    <p class="intro">Three numbers steer this car. Right now it only has <strong class="p">P</strong>, so it weaves. <strong>Move the sliders</strong> until it holds the line.</p>
+  </header>
+  <section class="gains">
+    <label for="p"><span><b class="p">P</b> how far off am I?</span><output id="p-says" for="p">0.25</output></label>
+    <input id="p" type="range" min="0" max="0.8" step="0.01" value="0.25"><i class="bar p"><i id="bar-p"></i></i>
+    <label for="i"><span><b class="i">I</b> how long have I been off?</span><output id="i-says" for="i">0.00</output></label>
+    <input id="i" type="range" min="0" max="0.4" step="0.01" value="0"><i class="bar i"><i id="bar-i"></i></i>
+    <label for="d"><span><b class="d">D</b> how fast is that changing?</span><output id="d-says" for="d">0.00</output></label>
+    <input id="d" type="range" min="0" max="0.5" step="0.01" value="0"><i class="bar d"><i id="bar-d"></i></i>
+  </section>
+  <section class="levels" aria-label="Rounds" id="levels"></section>
+  <section class="group">
+    <button id="gust">Gust of wind</button>
+    <button id="lane">Change lane</button>
+    <button id="good" class="main">Show me a good tuning</button>
+  </section>
+  <section class="charts" aria-label="The last 20 seconds">
+    <canvas id="chart" role="img" aria-label="Distance from the line over the last 20 seconds."></canvas>
+    <p>Last 20 seconds: distance from the line, 1.5 m either way</p>
+  </section>
+  <div class="quiet"><button id="pause">Pause</button><button id="again">Start over</button></div>
+  <p class="more">The coloured bars show how hard each part is turning the wheel, left or right. Tap beside the car to push it. <a href="https://github.com/sharathsrini/PID-Control">How it works and where it breaks</a>.</p>
+</aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>
