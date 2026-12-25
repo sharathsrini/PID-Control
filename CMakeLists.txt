@@ -1,26 +1,16 @@
-project(PID)
+cmake_minimum_required(VERSION 3.16)
+project(steady LANGUAGES CXX)
 
-cmake_minimum_required (VERSION 3.5)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
 
-add_definitions(-std=c++11)
+add_library(steady INTERFACE)
+target_include_directories(steady INTERFACE steady/include)
+target_compile_features(steady INTERFACE cxx_std_17)
 
-set(CXX_FLAGS "-Wall")
-set(CMAKE_CXX_FLAGS "${CXX_FLAGS}")
-
-set(sources src/PID.cpp src/main.cpp)
-
-include_directories(/usr/local/include)
-link_directories(/usr/local/lib)
-
-if(${CMAKE_SYSTEM_NAME} MATCHES "Darwin") 
-
-include_directories(/usr/local/opt/openssl/include)
-link_directories(/usr/local/opt/openssl/lib)
-link_directories(/usr/local/Cellar/libuv/1*/lib)
-
-endif(${CMAKE_SYSTEM_NAME} MATCHES "Darwin") 
-
-
-add_executable(pid ${sources})
-
-target_link_libraries(pid z ssl uv uWS)
+foreach(app replay experiments)
+  add_executable(${app} apps/${app}.cpp)
+  target_link_libraries(${app} PRIVATE steady)
+  target_compile_options(${app} PRIVATE -Wall -Wextra -Wpedantic -Wshadow -Werror -ffp-contract=off)
+endforeach()
